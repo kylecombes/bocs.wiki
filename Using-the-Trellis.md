@@ -39,3 +39,18 @@ Likewise, in order to turn the center light on, you would use the following code
    ```
 
 You can also do multiple state object updates (like setting the on/off state of multiple LEDs) before sending it out to the Arduino. It is recommended that you minimize the calls to `update_io_state` because it takes the Arduino some time to process each update message.
+
+
+# Responding to button presses
+
+Whenever the player presses a button on the Trellis, your event callback function (`user_input_event_received`, if you didn't rename it) is called. To check if the event was a Trellis button press, simply check `event.id`. Then look at `event.data` (a numeric encoding of the key that was pressed) to see which button was pressed.
+
+   ```python
+   def user_input_event_received(self, event):
+      # Some other code here, perhaps
+
+      if event.id == EventType.TRELLIS_BUTTON_PRESS:
+        # Trellis button was pressed, so do something with the value of the key they pressed (how about they win if they pressed the center button? Sure, why not?)
+        if event.data == 4:  # User pressed the center button, so they win!
+           self.is_solved = True  # Mark the puzzle as solved, or something...
+   ```
