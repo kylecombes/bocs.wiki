@@ -1,6 +1,6 @@
 # Initialization
 
-To use the Trellis, you'll need to first need to import the `StartButtonState` class by adding the following line to the top of your Python file:
+To use the start button, you'll need to first need to import the `StartButtonState` class by adding the following line to the top of your Python file:
 
    ```python
    from raspi.io_states.start_button_led_state import StartButtonState
