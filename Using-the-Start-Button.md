@@ -21,9 +21,9 @@ The `StartButtonState` has one method you can call:
 
   * `set_led_on(is_on)` - whether it should be on (pass in `True`) or off (pass in `False`)
 
-After you've updated the state object, you need to tell the BOCS to send the new state to the Arduino that is responsible for the start button. (In our case, that Arduino is simply known as `ARDUINO1`, because it does many things.) See the examples below for details.
+After you've updated the state object, you need to tell the BOCS to send the new state to the Arduino that is responsible for the start button. (In our case, that Arduino is simply known as `ARDUINO1`, because it does many things.)
 
-For example, to turn the light on, you would use the following code:
+To turn the light on, you would use the following code:
 
    ```python
    self.start_button_state.set_led_on(True)
