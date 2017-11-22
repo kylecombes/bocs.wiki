@@ -1,0 +1,41 @@
+# Initialization
+
+To use the Trellis, you'll need to first need to import the `TrellisState` class by adding the following line to the top of your Python file:
+
+   ```python
+   from raspi.io_states.trellis_state import TrellisState
+   ```
+
+Then you'll need to create a `TrellisState` object in your puzzle's `__init__` method, like so:
+
+   ```python
+   def __init__(self, old_state_json=None):
+      # Your old code here
+
+      self.trellis_state = TrellisState()
+   ```
+
+# Updating the state
+
+The TrellisState has two methods you can call:
+
+  * `set_visible(is_visible)` - pass in `True` to show the Trellis, or `False` to hide it
+  * `set_led_on(id, is_on)` - takes the id (between 0 and 15, starting in the top-left corner) of the light and whether it should be on (pass in `True`) or off (pass in `False`)
+
+After you've updated the state object, you need to tell the BOCS to send the new state to the Arduino that is responsible for the Trellis. (In our case, that Arduino is simply known as `ARDUINO1`, because it does many things.) See the examples below for details.
+
+For example, to show the Trellis to the player, you would use the following code:
+
+   ```python
+   self.trellis_state.set_visible(True)
+   self.update_io_state(ARDUINO1, self.trellis_state)
+   ```
+
+Likewise, in order to turn the center light on, you would use the following code:
+
+   ```python
+   self.trellis_state.set_led_on(4, True)
+   self.update_io_state(ARDUINO1, self.trellis_state)
+   ```
+
+You can also do multiple state object updates (like setting the on/off state of multiple LEDs) before sending it out to the Arduino. It is recommended that you minimize the calls to `update_io_state` because it takes the Arduino some time to process each update message.
