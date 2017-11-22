@@ -35,6 +35,9 @@ For example, to turn the light on, you would use the following code:
 Whenever the player presses the start button, your event callback function (`user_input_event_received`, if you didn't rename it) is called. To check if the event was a start button press, simply check `event.id`:
 
    ```python
-   if event.id == EventType.START_BUTTON_PRESS:
-      # Do something here
+   def user_input_event_received(self, event):
+      # Some other code here, perhaps
+
+      if event.id == EventType.START_BUTTON_PRESS:
+         # Do something here
    ```
