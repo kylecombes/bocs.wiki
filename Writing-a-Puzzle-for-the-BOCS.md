@@ -11,31 +11,34 @@ When your puzzle first loads, you'll probably need to tell the BOCS which inputs
 
 In your puzzle code, the `__init__` function is called when the puzzle is first started. You'll want to add all of your initialization code in there.
 
-#### Displaying an input
-
-Todo
-
 #### Displaying something on the e-ink display
 
 Check out [Using the E-Ink Display](https://github.com/kylecombes/poe-bocs/wiki/Using-the-E%E2%80%90Ink-Display) for information on how to display text or an image on the e-ink display (it's quite simple).
 
-# Reacting to player input
+#### Configuring another input or output device
 
-Whenever the player interacts with the BOCS, an event is generated and passed to your `user_input_event_received` function. The `event` parameter is an object with the attributes `id`, `data` and `extras`. The first tells you what event happened (you might not even care about it), the second is the associated data for that event (if any) and the last is any associated extra data (if any). A listing of all possible event types and their associated data can be seen below.
+Please see Initialization section on the page corresponding to the input you'd like to use:
 
-| id                    | data                                                                                            | extras                                                                           |
-|-----------------------|-------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------|
-| START_BUTTON_PRESS    | N/A                                                                                             |                                                                                  |
-| NUMERIC_KEYPAD_PRESS  | the key pressed, encoded as a string (possible values are `"0"` through `"9"`, `"*"` and `"#"`) |                                                                                  |
-| TRELLIS_PRESS         | the id of the key pressed (0-15, where 0 is the top left and 15 is the bottom right)            |                                                                                  |
-| DRAWER_STATE_CHANGE   | `1` for open, `0` for closed                                                                    | If the drawer is closed, this will be the measured height of the object (in cm). |
-| TELEGRAPH_PRESS       | the duration of the button press (in ms)                                                        |                                                                                  |
-| PIANO_KEYBOARD_CHANGE | TBD                                                                                             |                                                                                  |
+  * [Start button and LED ring](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Start-Button)
+  * [Numeric keypad](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Numeric-Keypad)
+  * [Trellis (LED) keypad](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Trellis)
+  * [Piano keyboard](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Piano-Keyboard)
+  * [Drawer](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Drawer)
 
-When checking the `id`, you'll need to prefix the event name with `EventTypes.`, like so:
+#### Playing a sound
+
+To play a sound, simply place the sound file (`.wav` or `.mp3`) in a folder named after your puzzle in `raspi/media` and add the following line of code:
 
    ```python
-   # Check to see if the start button was pressed
-   if event.id == EventTypes.START_BUTTON_PRESS:
-      # TODO Do something
+   self.play_sound("media/puzzle_name/sound_file_name.mp3")
    ```
+
+# Reacting to player input
+
+For instructions on reacting to input events, please refer to the input section on the page for the corresponding I/O device:
+
+  * [Start button and LED ring](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Start-Button)
+  * [Numeric keypad](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Numeric-Keypad)
+  * [Trellis (LED) keypad](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Trellis)
+  * [Piano keyboard](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Piano-Keyboard)
+  * [Drawer](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Drawer)
