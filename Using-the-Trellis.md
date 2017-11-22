@@ -9,7 +9,7 @@ To use the Trellis, you'll need to first need to import the `TrellisState` class
 Then you'll need to create a `TrellisState` object in your puzzle's `__init__` method, like so:
 
    ```python
-   def __init__(self, old_state_json=None):
+   def __init__(self, update_io_state, register_callback):
       # Your old code here
 
       self.trellis_state = TrellisState()
