@@ -9,10 +9,10 @@ The BOCS has a 2.7" [PaPiRus](https://github.com/PiSupply/PaPiRus) e-ink display
 To display an image saved on the Raspberry Pi on the screen, simply add the following line of code:
 
    ```python
-   self.eink.set_image("media/image_name.png")
+   self.eink.set_image("media/puzzle_name/image_name.png")
    ```
 
-(That's assuming you've placed your image in the `raspi/media` folder. Otherwise, you'll need to update the path accordingly.)
+(That's assuming you've placed your image in a folder named after your puzzle in the `raspi/media` folder. Otherwise, you'll need to update the path accordingly.)
 
 #### Displaying some text
 
