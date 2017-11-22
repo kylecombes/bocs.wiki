@@ -11,11 +11,11 @@ When your puzzle first loads, you'll probably need to tell the BOCS which inputs
 
 In your puzzle code, the `__init__` function is called when the puzzle is first started. You'll want to add all of your initialization code in there.
 
-#### Displaying something on the e-ink display
+# Displaying something on the e-ink display
 
 Check out [Using the E-Ink Display](https://github.com/kylecombes/poe-bocs/wiki/Using-the-E%E2%80%90Ink-Display) for information on how to display text or an image on the e-ink display (it's quite simple).
 
-#### Configuring another input or output device
+# Configuring another input or output device
 
 Please see Initialization section on the page corresponding to the input you'd like to use:
 
@@ -25,7 +25,7 @@ Please see Initialization section on the page corresponding to the input you'd l
   * [Piano keyboard](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Piano-Keyboard)
   * [Drawer](https://github.com/kylecombes/poe-bocs/wiki/Using-the-Drawer)
 
-#### Playing a sound
+# Playing a sound
 
 To play a sound, simply place the sound file (`.wav` or `.mp3`) in a folder named after your puzzle in `raspi/media` and add the following line of code:
 
