@@ -1,1 +1,1 @@
-Welcome to the poe-bocs wiki!
+Welcome to the BOCS wiki! Here you will find all sorts of useful information, including all you need in order to [write your own puzzle for the BOCS](https://github.com/kylecombes/poe-bocs/wiki/Writing-a-Puzzle-for-the-BOCS).
