@@ -32,7 +32,7 @@ To show the keypad, you would use the following code:
 
 # Responding to button presses
 
-Whenever the player presses the start button, your event callback function (`user_input_event_received`, if you didn't rename it) is called. To check if the event was a keypad button press, simply check `event.id`. Then look at `event.data` to see which button was pressed.
+Whenever the player presses the start button, your event callback function (`user_input_event_received`, if you didn't rename it) is called. To check if the event was a keypad button press, simply check `event.id`. Then look at `event.data` (a string encoding of the key that was pressed) to see which button was pressed.
 
    ```python
    def user_input_event_received(self, event):
@@ -40,6 +40,6 @@ Whenever the player presses the start button, your event callback function (`use
 
       if event.id == EventType.KEYPAD_BUTTON_PRESS:
         # Keypad button was pressed, so do something with the value of the key they pressed (how about they win if they pressed 5? Sure, why not?)
-        if event.data == 5:  # User pressed the number 5, so they win!
+        if event.data == "5":  # User pressed the number 5, so they win!
            self.is_solved = True  # Mark the puzzle as solved, or something...
    ```
