@@ -23,10 +23,10 @@ The `RotaryState` has one method you can call:
 
 After you've updated the state object, you need to tell the BOCS to send the new state to the Arduino that is responsible for the rotary. (In our case, that Arduino is simply known as `ARDUINO1`, because it does many things.)
 
-To turn the rotary to display the Trellis, you would use the following code:
+To turn the rotary to display the telegraph button, you would use the following code:
 
    ```python
-   self.rotary_state.set_mode(RotaryState.TRELLIS)
+   self.rotary_state.set_mode(RotaryState.TELEGRAPH)
    self.update_io_state(ARDUINO1, self.rotary_state)
    ```
 
