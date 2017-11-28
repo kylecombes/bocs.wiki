@@ -1,4 +1,4 @@
-# Controlling the Light
+# Controlling the light
 
 If you want to control the light on the start button, you'll need to first need to import the `StartButtonState` class by adding the following line to the top of your Python file:
 
