@@ -1,6 +1,6 @@
-# Initialization
+# Controlling the Light
 
-To use the start button, you'll need to first need to import the `StartButtonState` class by adding the following line to the top of your Python file:
+If you want to control the light on the start button, you'll need to first need to import the `StartButtonState` class by adding the following line to the top of your Python file:
 
    ```python
    from raspi.io_states.start_button_state import StartButtonState
@@ -15,9 +15,7 @@ Then you'll need to create a `StartButtonState` object in your puzzle's `__init_
       self.start_button_state = StartButtonState()
    ```
 
-# Updating the state
-
-The `StartButtonState` has one method you can call:
+Once you've created the state object, it has one method you can call:
 
   * `set_led_on(is_on)` - whether it should be on (pass in `True`) or off (pass in `False`)
 
@@ -32,7 +30,7 @@ To turn the light on, you would use the following code:
 
 # Responding to button presses
 
-Whenever the player presses the start button, your event callback function (`user_input_event_received`, if you didn't rename it) is called. To check if the event was a start button press, simply check `event.id`:
+In order to respond to start button presses, it is not necessary to do any of the above. Whenever the player presses the start button, your event callback function (`user_input_event_received`, if you didn't rename it) is called. To check if the event was a start button press, simply check `event.id`:
 
    ```python
    def user_input_event_received(self, event):
