@@ -23,3 +23,15 @@ To display some text, like "Hello, world!", just add the following line of code:
    ```
 
 (If your text contains double-quotes, you'll need to escape them like so: `"Sally said, \"What have you done?\""`)
+
+# Troubleshooting
+
+If the display isn't working, try running `papirus-test` from the terminal. If that gives you a `ConnectionAbortedError: [Errno 103] Software caused connection abort`, try disabling and reenabling the PaPiRus driver by doing the following:
+
+1. Run `sudo papirus-config` in a terminal
+2. Select the *ePaper Driver* option
+3. Choose Disable
+4. Select the *ePaper Driver* option
+5. Choose Enable
+6. Select *Finish*
+   
