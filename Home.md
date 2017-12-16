@@ -6,4 +6,4 @@ Want to write your own puzzle for the BOCS? You've come to the right place! All 
 
 ## Adding a new input or output
 
-One killer feature of the BOCS is the ability to swap in and out various I/O devices simply by connecting a new Arduino. As long as the Arduino obeys a few rules (for communication, that it), the BOCS will seamlessly make your I/O device available for use in puzzles. [Read more here](https://github.com/kylecombes/bocs/wiki/Adding-an-I-O-Arduino).
+One killer feature of the BOCS is the ability to swap in and out various I/O devices simply by connecting a new Arduino. As long as the Arduino obeys a few rules (for communication, that is), the BOCS will seamlessly make your I/O device available for use in puzzles. [Read more here](https://github.com/kylecombes/bocs/wiki/Adding-an-I-O-Arduino).
