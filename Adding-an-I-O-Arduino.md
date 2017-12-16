@@ -55,37 +55,43 @@ Due to the fact that the Arduinos register themselves by their name upon pairing
 
 With the `k` message, the payload is quite simple: `1` for open or `0` for closed. For a more sophisticated payload example, take a look at the [Trellis state](https://github.com/kylecombes/bocs/blob/master/raspi/io_states/trellis_state.py). There, the payload encodes light configuration, display time, and whether or not the pattern should repeat. It's of the format `light_enc1,time1;light_enc2,time2;` and so on, where `light_enc` is the 16-bit binary encoding of which lights should be on and `time` is the time to keep the lights in that configuration. If there's an `R` at the end, the pattern repeats.
 
+## Sending a heartbeat
+
+This is the easiest part. A l you need to do is transmit "ba-dump" (a heartbeat sound) over serial at least once every 10 seconds (every 3 seconds is a good number). If the computer doesn't receive a message within that timeframe, it will go back into handshake mode. (See the section below for an implementation example.)
+
 ## Bringing it all together
 
 For an example, here is the code running the keypad, Trellis, and telegraph inputs:
 
    ```C++
 
-  if (handshakeCompleted || !usingHandshake) {
+  if (handshakeCompleted) {
 
-    checkSerialForMessages();
+      // Check for messages from the computer and act on them, if appropriate (main logic here)
+      checkSerialForMessages();
     
-    // Heartbeat stuff
-    unsigned long curTime = millis();
+      // Heartbeat stuff
+      unsigned long curTime = millis();
 
-    if (curTime > nextBroadcastTime) {
-      Serial.println("ba-dump"); // Send heartbeat message
-      nextBroadcastTime += BROADCAST_INTERVAL;
-    }
+      if (curTime > nextBroadcastTime) {
+          Serial.println("ba-dump"); // Send heartbeat message
+          nextBroadcastTime += BROADCAST_INTERVAL;
+      }
 
-    if (curTime > expectedHeartbeatByTime && usingHandshake) {
-      // Haven't heard heartbeat from computer in too long
-      handshakeCompleted = false; // Go back into pairing mode
-    }
+      if (curTime > expectedHeartbeatByTime && usingHandshake) {
+          // Haven't heard heartbeat from computer in too long
+          handshakeCompleted = false; // Go back into pairing mode
+      }
 
-  } else { // We have yet to establish a connection with the computer
-    if (Serial.available() > 0) { // The computer is responding
-      String msg = Serial.readString();
-      handshakeCompleted = msg.equals("Hello from computer\n");
-      Serial.println(handshakeCompleted ? "Connected" : "Not connected");
-      expectedHeartbeatByTime = millis() + HEARTBEAT_TIMEOUT;
-    } else if (millis() > nextBroadcastTime) { // Cry out for a computer
-      Serial.println("Hello from arduino_drawer");
-      nextBroadcastTime = millis() + BROADCAST_INTERVAL;
-    }
+    } else { // We have yet to establish a connection with the computer
+      if (Serial.available() > 0) { // The computer is responding
+          String msg = Serial.readString();
+          handshakeCompleted = msg.equals("Hello from computer\n");
+          Serial.println(handshakeCompleted ? "Connected" : "Not connected");
+          expectedHeartbeatByTime = millis() + HEARTBEAT_TIMEOUT;
+      } else if (millis() > nextBroadcastTime) { // Cry out for a computer
+          Serial.println("Hello from arduino_drawer");
+          nextBroadcastTime = millis() + BROADCAST_INTERVAL;
+      }
   }
+```
